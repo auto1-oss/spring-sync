@@ -15,6 +15,8 @@
  */
 package org.springframework.sync;
 
+import java.util.Objects;
+
 /**
  * Abstract base class for operations requiring a source property, such as "copy" and "move".
  * (e.g., copy <i>from</i> here to there.
@@ -39,4 +41,25 @@ public abstract class FromOperation extends PatchOperation {
 		return from;
 	}
 
+	@Override
+	public boolean equals(Object o) {
+		if (o instanceof FromOperation) {
+			return super.equals(o) && Objects.equals(from, ((FromOperation) o).from);
+		}
+		return false;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(op, path, value, from);
+	}
+
+	@Override
+	public String toString() {
+		return getClass().getSimpleName() + "{" +
+				"op='" + op + '\'' +
+				", from='" + from + '\'' +
+				", to='" + path + '\'' +
+				'}';
+	}
 }

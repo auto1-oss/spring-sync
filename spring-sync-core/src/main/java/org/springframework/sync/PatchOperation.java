@@ -18,6 +18,7 @@ package org.springframework.sync;
 import static org.springframework.sync.PathToSpEL.*;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.expression.Expression;
 import org.springframework.expression.ExpressionException;
@@ -182,6 +183,34 @@ public abstract class PatchOperation {
 			return null;
 		}
 	}
-	
 
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (!(o instanceof PatchOperation)) {
+			return false;
+		}
+
+		final PatchOperation that = (PatchOperation) o;
+
+		return Objects.equals(op, that.op)
+				&& Objects.equals(path, that.path)
+				&& Objects.equals(value, that.value);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(op, path, value);
+	}
+
+	@Override
+	public String toString() {
+		return getClass().getSimpleName() + "{" +
+				"op='" + op + '\'' +
+				", path='" + path + '\'' +
+				", value='" + value + '\'' +
+				'}';
+	}
 }
